@@ -54,6 +54,8 @@ jobs:
             test-otp-${{ matrix.otp }}-elixir-${{ matrix.elixir }}-ref-${{ github.head_ref || github.ref }}-mix-
             test-otp-${{ matrix.otp }}-elixir-${{ matrix.elixir }}-ref-refs/heads/master-mix-
 
+      # Hex >= 2.6.0 is required for the `cooldown` setting in mix.exs
+      - run: mix local.hex --force
       - run: mix deps.get
       - run: mix deps.unlock --check-unused
       - run: mix deps.compile

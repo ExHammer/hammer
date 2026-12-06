@@ -17,8 +17,15 @@ defmodule Hammer.MixProject do
       docs: docs(),
       package: package(),
       test_coverage: [summary: [threshold: 90]],
-      dialyzer: [plt_add_apps: [:mix]]
+      dialyzer: [plt_add_apps: [:mix]],
+      hex: hex()
     ]
+  end
+
+  # Supply-chain hardening: ignore Hex releases younger than 7 days when resolving deps.
+  # Needs Hex >= 2.6.0. Override for urgent fixes with `HEX_COOLDOWN=0d mix deps.update <pkg>`.
+  defp hex do
+    [cooldown: "7d"]
   end
 
   defp elixirc_paths(:test), do: ["lib", "test/support"]

@@ -65,6 +65,10 @@ mix hammer.install --backend ets      # or atomic | redis
 
 If the shell does not pick up the pinned toolchain, `.claude/settings.local.json` allows `mise exec *`, so `mise exec -- mix test` works.
 
+### Hex dependency cooldown
+
+`mix.exs` sets `hex: [cooldown: "7d"]` (supply-chain hardening): during resolution (`mix deps.get` without a lock entry, `mix deps.update`) Hex ignores releases published less than 7 days ago. It needs Hex >= 2.6.0 (older Hex silently ignores it; CI runs `mix local.hex --force`), does not affect installs from the existing `mix.lock`, and is lifted automatically when a locked release has a security advisory. `mix hex.config cooldown` should print `"7d"`. For an urgent fix, override it for one update: `HEX_COOLDOWN=0d mix deps.update <pkg>`. `.github/dependabot.yml` uses a matching 7-day cooldown for the `mix` ecosystem. This only affects this repo's own dependency resolution, not downstream users of the package.
+
 ## Architecture
 
 ### The `use Hammer` flow

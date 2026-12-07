@@ -21,7 +21,7 @@ This checkout is the **upstream ExHammer repository**: `origin` is `git@github.c
 
 ## Essential Commands
 
-There are no custom mix aliases. There is no `precommit` alias. The quality gate is whatever CI runs.
+The only mix alias is `precommit`, which runs the quality gate in the test env. It mirrors CI; keep the two in step.
 
 ```bash
 # Setup
@@ -37,7 +37,10 @@ mix test --warnings-as-errors --cover                   # exactly what CI runs
 ```
 
 ```bash
-# Quality gate (run all before committing; mirrors CI)
+# Quality gate: run before committing (mirrors CI)
+mix precommit
+
+# The same checks one at a time
 mix deps.unlock --check-unused
 mix compile --warnings-as-errors
 mix format --check-formatted

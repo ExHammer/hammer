@@ -13,6 +13,7 @@ defmodule Hammer.MixProject do
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
       deps: deps(),
+      aliases: aliases(),
       docs: docs(),
       package: package(),
       test_coverage: [summary: [threshold: 90]],
@@ -27,10 +28,27 @@ defmodule Hammer.MixProject do
     [extra_applications: [:logger]]
   end
 
+  def cli do
+    [preferred_envs: [precommit: :test]]
+  end
+
+  # `mix precommit` runs the same checks as CI.
+  defp aliases do
+    [
+      precommit: [
+        "deps.unlock --check-unused",
+        "compile --warnings-as-errors",
+        "format --check-formatted",
+        "credo --strict",
+        "test --warnings-as-errors --cover"
+      ]
+    ]
+  end
+
   defp deps do
     [
       {:benchee, "~> 1.2", only: :bench},
-      {:credo, "~> 1.7", only: [:dev, :test]},
+      {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:ex_doc, "~> 0.34", only: :dev},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
       {:igniter, "~> 0.8", optional: true}

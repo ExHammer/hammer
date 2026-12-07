@@ -227,3 +227,30 @@ Release (maintainers): bump `@version` in `mix.exs`, add a `## X.Y.Z - YYYY-MM-D
 - `guides/Tutorial.md` - end-user integration guide (plug example, key design)
 - `mix.exs` - version, deps, docs/package config, coverage threshold
 - `.github/workflows/ci.yml` - the authoritative quality gate
+
+## Claude Code Plugin Setup
+
+The repo does not set plugins. The maintainer enables the Elixir set per machine, in the untracked
+`.claude/settings.local.json`:
+
+```bash
+claude plugin marketplace add georgeguimaraes/claude-code-elixir
+for p in elixir-dev mix-format mix-credo mix-compile; do
+  claude plugin install "$p@claude-code-elixir" --scope local
+done
+```
+
+The workflow plugins the notes here refer to (`superpowers`, `code-review`) are per-user, not set by the repo:
+
+```bash
+claude plugin install superpowers@claude-plugins-official
+claude plugin install code-review@claude-plugins-official
+```
+
+## Claude Code Notes
+
+- `.claude/settings.local.json` pre-approves `mise exec *`, `git checkout *`, `git add *`, `git commit *`. Do not widen it without being asked.
+- Use `superpowers:test-driven-development` for algorithm fixes (write the failing ETS and Atomic tests first) and `superpowers:systematic-debugging` for race conditions or flaky timing tests.
+- Run `code-review` before opening a PR; the library is public on Hex, so API and return-shape changes need extra care.
+- `superpowers:verification-before-completion`: run the full gate in AGENTS.md "Essential Commands" before claiming done.
+- The sibling backend repos (`../hammer-backend-redis`, `../hammer-backend-mnesia`) are separate projects; read them to check contract impact, do not edit them from this repo.

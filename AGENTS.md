@@ -21,7 +21,7 @@ This checkout is the **upstream ExHammer repository**: `origin` is `git@github.c
 
 ## Essential Commands
 
-The only mix alias is `precommit`, which runs the quality gate in the test env. It mirrors CI; keep the two in step.
+There are two mix aliases: `precommit` runs the quality gate in the test env and `audit` runs the dependency advisory checks. Both mirror CI; keep them in step.
 
 ```bash
 # Setup
@@ -47,6 +47,7 @@ mix format --check-formatted
 mix credo --strict --format=oneline
 mix deps.audit                 # known CVEs in dependencies (mix_audit); runs in CI, not in precommit
 mix hex.audit                  # Hex advisories and retired packages; runs in CI, not in precommit
+mix audit                      # alias: deps.audit + hex.audit (same as the CI audit job)
 mix test --warnings-as-errors --cover
 mix dialyzer                                            # not in CI, but configured (plt_add_apps: [:mix])
 ```

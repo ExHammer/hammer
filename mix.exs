@@ -42,6 +42,8 @@ defmodule Hammer.MixProject do
   # `mix precommit` runs the same checks as CI.
   defp aliases do
     [
+      # Same dependency checks as the CI `audit` job.
+      audit: ["deps.audit", "hex.audit"],
       precommit: [
         "deps.unlock --check-unused",
         "compile --warnings-as-errors",

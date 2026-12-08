@@ -45,6 +45,8 @@ mix deps.unlock --check-unused
 mix compile --warnings-as-errors
 mix format --check-formatted
 mix credo --strict --format=oneline
+mix deps.audit                 # known CVEs in dependencies (mix_audit); runs in CI, not in precommit
+mix hex.audit                  # Hex advisories and retired packages; runs in CI, not in precommit
 mix test --warnings-as-errors --cover
 mix dialyzer                                            # not in CI, but configured (plt_add_apps: [:mix])
 ```

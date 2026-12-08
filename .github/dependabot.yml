@@ -10,3 +10,6 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Match the Hex cooldown in mix.exs so Dependabot skips releases Hex would refuse
+    cooldown:
+      default-days: 7

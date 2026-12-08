@@ -49,6 +49,7 @@ defmodule Hammer.MixProject do
     [
       {:benchee, "~> 1.2", only: :bench},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
+      {:mix_audit, "~> 2.1", only: [:dev, :test], runtime: false},
       {:ex_doc, "~> 0.34", only: :dev},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
       {:igniter, "~> 0.8", optional: true}

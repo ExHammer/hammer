@@ -3,6 +3,7 @@
 ## 7.6.1 - 2026-12-17
 
 - Fix the `Hammer.ETS.FixWindow.set/4` typespec rejecting a count of 0. The spec said `pos_integer()`, so Dialyzer flagged callers that reset a counter with `set(key, scale, 0)`, although the function has always accepted it. The spec is now `non_neg_integer()`. No runtime change. (#228)
+- Docs: the tutorial and the v7 upgrade guide now suggest `{:hammer, "~> 7.0"}` instead of `"~> 7.0.0"`, which held anyone who copied it on 7.0.x and away from every later fix. The README already had it right.
 
 ## 7.6.0 - 2026-11-20
 

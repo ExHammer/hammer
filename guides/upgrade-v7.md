@@ -7,13 +7,13 @@
 
 ## Changes to your Project
 
-* Update your `mix.exs` to depend on version `7.0.0` of Hammer.
+* Update your `mix.exs` to depend on version 7 of Hammer.
 
 ```elixir
 def deps do
   [
     ...
-    {:hammer, "~> 7.0.0"}
+    {:hammer, "~> 7.0"}
     ...
     ]
 end

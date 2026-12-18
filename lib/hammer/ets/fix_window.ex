@@ -130,7 +130,7 @@ defmodule Hammer.ETS.FixWindow do
   @doc """
   Sets the counter for a given key in the fixed window algorithm.
   """
-  @spec set(table :: atom(), key :: term(), scale :: pos_integer(), count :: pos_integer()) ::
+  @spec set(table :: atom(), key :: term(), scale :: pos_integer(), count :: non_neg_integer()) ::
           integer()
   def set(table, key, scale, count) do
     window = div(ETS.now(), scale)

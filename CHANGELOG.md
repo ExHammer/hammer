@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.6.1 - 2026-12-17
+
+- Fix the `Hammer.ETS.FixWindow.set/4` typespec rejecting a count of 0. The spec said `pos_integer()`, so Dialyzer flagged callers that reset a counter with `set(key, scale, 0)`, although the function has always accepted it. The spec is now `non_neg_integer()`. No runtime change. (#228)
+
 ## 7.6.0 - 2026-11-20
 
 - Fix `LeakyBucket` (ETS and Atomic backends) and `TokenBucket` (Atomic backend) returning a flat `{:deny, 1000}`; they now return the real time in milliseconds until the hit would be allowed, as the ETS `TokenBucket` has since 7.5.0. The leaky buckets count in whole seconds, so their value runs to the second boundary at which the bucket has leaked enough. **Behaviour change:** the value is no longer always 1000. It can be much larger (e.g. up to 144000 for a bucket 144 over capacity at `leak_rate: 1`) or smaller (down to 1 when the next second is about to start). Code that converts it to a `retry-after` header should round up and floor at 1 second. A rate of 0 still answers `{:deny, 1000}`. (#221)

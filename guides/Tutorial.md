@@ -8,7 +8,7 @@ Add Hammer as a dependency in `mix.exs`:
 
 ```elixir
 def deps do
-  [{:hammer, "~> 7.0.0"}]
+  [{:hammer, "~> 7.0"}]
 end
 ```
 
